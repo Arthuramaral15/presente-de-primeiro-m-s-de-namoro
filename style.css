@@ -1,0 +1,570 @@
+body{
+margin:0;
+font-family:'Source Sans 3',sans-serif;
+background:#141414;
+color:white;
+}
+ 
+/* FONTES ROMÂNTICAS */
+ 
+.retro-title{
+font-family:'Brush Script MT',cursive;
+font-size:38px;
+letter-spacing:1px;
+ 
+}.font-romantica{
+font-family: 'Brush Script MT', cursive;
+}
+ 
+ 
+.titulo-romantico{
+font-family:'Parisienne',cursive;
+font-size:34px;
+}
+ 
+.renascentista{
+font-family:'Cinzel',serif;
+letter-spacing:1px;
+}
+ 
+.retro-title{
+font-family:'Playfair Display',serif;
+font-weight:700;
+letter-spacing:1px;
+}
+ 
+.frase-amor{
+font-family:'Great Vibes',cursive;
+font-size:28px;
+line-height:1.5;
+}
+ 
+/* FONTES DO SITE */
+ 
+.renascentista{
+font-family:'Cinzel',serif;
+letter-spacing:1px;
+}
+ 
+.titulo-romantico{
+font-family:'Parisienne',cursive;
+font-size:32px;
+}
+ 
+.retro-title{
+font-family:'Playfair Display',serif;
+font-weight:700;
+letter-spacing:1px;
+}
+ 
+.frase-amor{
+font-family:'Great Vibes',cursive;
+font-size:28px;
+line-height:1.4;
+}
+ 
+/* HEADER */
+ 
+header{
+text-align:center;
+padding:20px 10px;
+background:#111;
+}
+ 
+header h1{
+font-size:clamp(28px,6vw,48px);
+text-align:center;
+letter-spacing:2px;
+}
+ 
+/* TITULOS */
+ 
+h2{
+font-size:clamp(20px,4vw,28px);
+text-align:center;
+margin:20px 0;
+}
+ 
+/* GRID DOS VÍDEOS */
+ 
+.video-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+padding:20px;
+max-width:1000px;
+margin:auto;
+}
+ 
+/* CARD DO VÍDEO */
+ 
+.video-card{
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+transition:0.35s;
+}
+ 
+/* VÍDEO */
+ 
+.video-card video{
+width:100%;
+aspect-ratio:9/16;
+object-fit:cover;
+display:block;
+}
+ 
+/* EFEITO AO PASSAR O DEDO / MOUSE */
+ 
+.video-card:hover{
+transform:scale(1.05);
+box-shadow:0 15px 40px rgba(153, 2, 253, 0.726);
+}
+ 
+/* PLAYER */
+ 
+#player-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:999;
+}
+ 
+#player-overlay.hidden{
+display:none;
+}
+ 
+#player{
+width:90%;
+max-width:800px;
+border-radius:10px;
+}
+ 
+#close-player{
+margin-top:15px;
+background:none;
+border:2px solid white;
+color:white;
+font-size:18px;
+padding:6px 16px;
+border-radius:8px;
+cursor:pointer;
+}
+ 
+/* GALERIA */
+ 
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:15px;
+padding:20px;
+max-width:1000px;
+margin:auto;
+}
+ 
+.gallery img{
+width:100%;
+border-radius:18px;
+display:block;
+box-shadow:0 12px 30px rgba(0,0,0,0.7);
+transition:0.3s;
+}
+ 
+.gallery img:hover{
+transform:scale(1.05);
+}
+ 
+/* OVERLAY FOTO — só nos cards da galeria de fotos */
+ 
+.gallery .video-card{
+position:relative;
+}
+ 
+.gallery .video-card .overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,0.6);
+opacity:0;
+border-radius:12px;
+transition:0.4s;
+text-align:center;
+padding:10px;
+pointer-events:none;
+font-size:16px;
+font-weight:600;
+line-height:1.4;
+}
+ 
+.gallery .video-card:hover .overlay{
+opacity:1;
+}
+ 
+.gallery .video-card.active .overlay{
+opacity:1;
+}
+ 
+/* CONTADOR */
+ 
+#contador-container{
+display:flex;
+justify-content:center;
+margin:20px;
+}
+ 
+#contador{
+font-size:22px;
+color:#924fff;
+background:rgba(255,255,255,0.05);
+padding:12px 20px;
+border-radius:20px;
+}
+ 
+/* PUZZLE */
+ 
+.cute-puzzle{
+text-align:center;
+margin:40px auto;
+}
+ 
+#puzzleBoard{
+width:min(90vw,420px);
+height:min(90vw,420px);
+margin:auto;
+ 
+display:grid;
+grid-template-columns:repeat(4,1fr);
+grid-template-rows:repeat(4,1fr);
+ 
+gap:6px;
+padding:10px;
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+ 
+#resetPuzzle{
+margin:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:linear-gradient(45deg,#924fff,#c74dff);
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 15px rgba(153, 2, 253, 0.726);
+transition:0.3s;
+}
+ 
+#resetPuzzle:hover{
+transform:scale(1.1);
+}
+ 
+.win-effect{
+animation:winGlow 1s ease;
+}
+ 
+@keyframes winGlow{
+0%{background:#141414;}
+50%{background:#3a0035;}
+100%{background:#141414;}
+}
+ 
+.piece{
+background-repeat:no-repeat;
+background-size:400% 400%;
+border-radius:10px;
+cursor:grab;
+transition:0.25s;
+box-shadow:0 4px 10px rgba(0,0,0,0.5);
+border:2px solid rgba(255,255,255,0.15);
+}
+ 
+.piece:hover{
+transform:scale(1.05);
+box-shadow:0 8px 18px rgba(0,0,0,0.8);
+}
+ 
+.piece.dragging{
+opacity:0.6;
+transform:scale(1.08);
+}
+ 
+/* HOME */
+ 
+#home{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(45deg,#2b0027,#4e0642);
+text-align:center;
+padding:20px;
+}
+ 
+.home-title{
+font-size:clamp(32px,8vw,48px);
+margin-bottom:10px;
+}
+ 
+.home-sub{
+font-size:20px;
+opacity:0.8;
+margin-bottom:30px;
+}
+ 
+.btn-comecar{
+padding:14px 35px;
+font-size:18px;
+font-weight:bold;
+color:white;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4fa3,#c74dff);
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,150,0.6);
+transition:0.3s;
+animation:pulse 2s infinite;
+}
+ 
+.btn-comecar:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px rgba(255,0,150,1);
+}
+ 
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.05)}
+100%{transform:scale(1)}
+}
+ 
+/* MOBILE EXTRA */
+ 
+@media (max-width:600px){
+ 
+.video-grid{
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+}
+ 
+.video-card p{
+font-size:12px;
+}
+ 
+.video-card video{
+pointer-events:none;
+}
+ 
+}
+ 
+/* CARTINHA */
+ 
+.love-letter{
+max-width:700px;
+margin:50px auto;
+padding:20px;
+text-align:center;
+}
+ 
+.love-letter h2{
+margin-bottom:20px;
+}
+ 
+.letter-box{
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+padding:30px;
+line-height:1.7;
+font-size:17px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+}
+ 
+.letter-box p{
+margin-bottom:18px;
+}
+ 
+.final-text{
+font-size:20px;
+font-weight:600;
+color:#ff4fa3;
+margin-top:25px;
+}
+ 
+/* CONTADOR ROMÂNTICO */
+ 
+.love-counter{
+text-align:center;
+margin:60px auto;
+max-width:700px;
+padding:20px;
+}
+ 
+.counter-title{
+font-size:26px;
+margin-bottom:30px;
+color:#924fff;
+}
+ 
+.counter-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+ 
+.counter-box{
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+padding:18px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.6);
+transition:0.3s;
+position:relative;
+border:2px solid transparent;
+background-clip:padding-box;
+animation:rgbBorder 4s linear infinite;
+}
+ 
+@keyframes rgbBorder{
+0%  { box-shadow:0 10px 25px rgba(0,0,0,0.6), 0 0 8px 2px #ff4fa3; }
+25% { box-shadow:0 10px 25px rgba(0,0,0,0.6), 0 0 8px 2px #924fff; }
+50% { box-shadow:0 10px 25px rgba(0,0,0,0.6), 0 0 8px 2px #c74dff; }
+75% { box-shadow:0 10px 25px rgba(0,0,0,0.6), 0 0 8px 2px #ff4fa3; }
+100%{ box-shadow:0 10px 25px rgba(0,0,0,0.6), 0 0 8px 2px #924fff; }
+}
+ 
+.counter-box:hover{
+transform:scale(1.05);
+box-shadow:0 12px 35px rgba(153, 2, 253, 0.726), 0 0 16px 4px #ff4fa3;
+}
+ 
+.counter-box span{
+font-size:32px;
+font-weight:700;
+display:block;
+color:#924fff;
+}
+ 
+.counter-box p{
+margin:5px 0 0 0;
+font-size:14px;
+opacity:0.8;
+}
+ 
+/* coração pulsando */
+ 
+.counter-heart{
+font-size:40px;
+margin-top:25px;
+animation:pulseHeart 1.5s infinite;
+}
+ 
+@keyframes pulseHeart{
+ 
+0%{
+transform:scale(1);
+}
+ 
+50%{
+transform:scale(1.2);
+}
+ 
+100%{
+transform:scale(1);
+}
+ 
+}
+ 
+/* ENVELOPE */
+ 
+.envelope{
+position:relative;
+max-width:600px;
+margin:auto;
+cursor:pointer;
+}
+ 
+.envelope-front{
+background:linear-gradient(45deg,#ff4fa3,#c74dff);
+padding:25px;
+border-radius:20px;
+font-size:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+transition:0.4s;
+}
+ 
+.letter-inside{
+max-height:0;
+overflow:hidden;
+transition:0.8s;
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+margin-top:10px;
+padding:0 20px;
+}
+ 
+.envelope.open .letter-inside{
+max-height:1000px;
+padding:25px;
+}
+ 
+.letter-inside p{
+margin-bottom:18px;
+line-height:1.7;
+}
+ 
+.final-text{
+font-family:'Great Vibes',cursive;
+font-size:26px;
+color:#ff4fa3;
+}
+ 
+.petalas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+background-image:url('https://i.imgur.com/M6rwarW.png');
+background-size:40px;
+animation:petalasFall 25s linear infinite;
+opacity:0.15;
+}
+ 
+@keyframes petalasFall{
+ 
+0%{
+background-position:0 -1000px;
+}
+ 
+100%{
+background-position:500px 1000px;
+}
+ 
+}
+/* RESPONSIVO */
+ 
+@media (max-width:768px){
+ 
+.video-grid{
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+padding:15px;
+}
+ 
+}
